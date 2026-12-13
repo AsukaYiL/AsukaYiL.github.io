@@ -33,7 +33,7 @@
 <meta property="og:image" content="https://asukayil.github.io/images/pika-5-include-exec.png">
 <meta property="og:image" content="https://asukayil.github.io/images/pika-6-index.png">
 <meta property="article:published_time" content="2026-12-13T04:38:05.000Z">
-<meta property="article:modified_time" content="2026-12-13T04:38:35.333Z">
+<meta property="article:modified_time" content="2026-12-13T05:11:48.907Z">
 <meta property="article:author" content="AsukaYi">
 <meta property="article:tag" content="Pikachu">
 <meta property="article:tag" content="图片马">
@@ -310,7 +310,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          3.8k 字
+          3.7k 字
         
       </span>
     
@@ -321,7 +321,7 @@
         
         
         
-          32 分钟
+          31 分钟
         
       </span>
     
@@ -518,49 +518,14 @@
 <p>而且整个过程<strong>不需要任何账号</strong>。只要网站有个上传的地方，而它又没检查好，就可能被这么走一遍。</p>
 <p><img src="/images/pika-6-index.png" alt="Pikachu 平台首页"></p>
 <hr>
-<h2 id="八、如果让我来防"><a href="#八、如果让我来防" class="headerlink" title="八、如果让我来防"></a>八、如果让我来防</h2><p>做完实验，我觉得防守的思路其实不复杂，就一句：<strong>上传的东西一律当成危险品</strong>。</p>
-<p>具体做八件事：</p>
-<table>
-<thead>
-<tr>
-<th>做法</th>
-<th>为什么</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>前端检查只能算“体验”</td>
-<td>关掉 JS 就没了，不能当安全措施</td>
-</tr>
-<tr>
-<td>后端检查后缀名</td>
-<td>只允许 jpg、png，按最终真实的后缀判断</td>
-</tr>
-<tr>
-<td>别信浏览器报的类型</td>
-<td>服务器自己开文件看，不能听请求头说什么</td>
-</tr>
-<tr>
-<td>图片重新生成一遍</td>
-<td>重新压缩保存，夹带在后面的代码就没了</td>
-</tr>
-<tr>
-<td>文件名改成随机的</td>
-<td>不让用户决定文件叫什么、放哪</td>
-</tr>
-<tr>
-<td>上传目录不许执行程序</td>
-<td>图片目录就只显示图片，不当代码跑</td>
-</tr>
-<tr>
-<td>上传文件单独放</td>
-<td>和网站程序分开，最好另一个域名</td>
-</tr>
-<tr>
-<td>服务器权限调小</td>
-<td>别用管理员跑网站，危险函数能禁就禁</td>
-</tr>
-</tbody></table>
-<p>其实只要做到「<strong>白名单 + 改随机名 + 目录禁执行 + 图片重做</strong>」这四样，我这次用的三种办法就全都失效了。</p>
+<h2 id="八、如果让我来防"><a href="#八、如果让我来防" class="headerlink" title="八、如果让我来防"></a>八、如果让我来防</h2><p>做完实验，防守思路其实就一句：<strong>上传的东西一律当成危险品</strong>，主要做好四件事：</p>
+<ol>
+<li><strong>白名单校验</strong>：后端只允许 jpg、png 这类图片后缀，前端检查和请求头里的类型都不能信。</li>
+<li><strong>图片重做</strong>：上传后重新压缩生成一遍，夹带在文件末尾的代码就被清掉了。</li>
+<li><strong>随机改名</strong>：文件名由服务器随机生成，不让用户决定文件叫什么、放在哪。</li>
+<li><strong>目录禁执行</strong>：上传目录只放图片、不跑程序，和网站主程序分开存放。</li>
+</ol>
+<p>做到这四样，这次用的三种绕过办法就全都失效了。</p>
 <hr>
 <h2 id="九、写在最后"><a href="#九、写在最后" class="headerlink" title="九、写在最后"></a>九、写在最后</h2><p>三条体会：</p>
 <p><strong>第一，前端检查真的不算检查。</strong> 第一关我只是把浏览器的 JavaScript 关掉，防线就没了。安全只能在服务器那边做。</p>
