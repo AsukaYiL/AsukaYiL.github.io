@@ -33,7 +33,7 @@
 <meta property="og:image" content="https://asukayil.github.io/images/pika-5-include-exec.png">
 <meta property="og:image" content="https://asukayil.github.io/images/pika-6-index.png">
 <meta property="article:published_time" content="2026-12-13T04:38:05.000Z">
-<meta property="article:modified_time" content="2026-12-13T05:11:48.907Z">
+<meta property="article:modified_time" content="2026-12-13T05:14:49.708Z">
 <meta property="article:author" content="AsukaYi">
 <meta property="article:tag" content="Pikachu">
 <meta property="article:tag" content="图片马">
@@ -531,7 +531,6 @@
 <p><strong>第一，前端检查真的不算检查。</strong> 第一关我只是把浏览器的 JavaScript 关掉，防线就没了。安全只能在服务器那边做。</p>
 <p><strong>第二，只看“名字”和“类型”不够，要看“内容”。</strong> 第二关服务器信了浏览器的说法，第三关虽然读了文件，却只读了开头。图片马恰好卡在这个缝里——它确实是一张图片，只是末尾多了几行字。</p>
 <p><strong>第三，一个漏洞可能不够，但两个凑一起就足够了。</strong> 单独的图片马打不开，配上文件包含立刻就能执行命令。所以真实环境里，上传、包含这些功能得放在一起看。</p>
-<p>最后提醒自己一句：<strong>实验做完记得把靶机上上传的木马删掉</strong>，别留着。</p>
 <hr>
 <p><em>实验环境：自建 Pikachu 靶场 · 本文仅用于学习记录，请勿用于未授权的测试。</em></p>
 
