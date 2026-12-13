@@ -31,9 +31,8 @@
 <meta property="og:image" content="https://asukayil.github.io/images/pika-2-servercheck.png">
 <meta property="og:image" content="https://asukayil.github.io/images/pika-3-getimagesize.png">
 <meta property="og:image" content="https://asukayil.github.io/images/pika-5-include-exec.png">
-<meta property="og:image" content="https://asukayil.github.io/images/pika-6-index.png">
 <meta property="article:published_time" content="2026-12-13T04:38:05.000Z">
-<meta property="article:modified_time" content="2026-12-13T05:14:49.708Z">
+<meta property="article:modified_time" content="2026-12-13T05:18:19.949Z">
 <meta property="article:author" content="AsukaYi">
 <meta property="article:tag" content="Pikachu">
 <meta property="article:tag" content="图片马">
@@ -310,7 +309,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          3.7k 字
+          3.3k 字
         
       </span>
     
@@ -321,7 +320,7 @@
         
         
         
-          31 分钟
+          28 分钟
         
       </span>
     
@@ -476,49 +475,7 @@
 <p><img src="/images/pika-3-getimagesize.png" alt="getimagesize 关卡页面"></p>
 <p><img src="/images/pika-5-include-exec.png" alt="通过文件包含执行图片马"></p>
 <hr>
-<h2 id="七、这台服务器有多“配合”"><a href="#七、这台服务器有多“配合”" class="headerlink" title="七、这台服务器有多“配合”"></a>七、这台服务器有多“配合”</h2><p>顺手看了一眼环境，属于是漏洞练习平台的“标配”了：</p>
-<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs text">PHP 版本：7.3.4<br>当前目录：D:\phpstudy_pro\WWW\pikachu\vul\unsafeupload\uploads<br>禁用函数：无<br></code></pre></td></tr></table></figure>
-
-<p><code>disable_functions</code> 是空的，意味着 <code>system</code>、<code>shell_exec</code> 这些函数都能直接调——从“能执行 PHP 代码”变成“能执行系统命令”，中间没有任何阻力。</p>
-<p>危害链路大概是这样：</p>
-<table>
-<thead>
-<tr>
-<th>步骤</th>
-<th>干了什么</th>
-<th>结果</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>1</td>
-<td>想办法把木马传上去</td>
-<td><code>uploads/shell_req.php</code>、图片马 <code>.jpg</code></td>
-</tr>
-<tr>
-<td>2</td>
-<td>确认文件在哪、能不能访问</td>
-<td>能，返回 200</td>
-</tr>
-<tr>
-<td>3</td>
-<td>让文件里的代码跑起来</td>
-<td>网页回显系统信息</td>
-</tr>
-<tr>
-<td>4</td>
-<td>用它执行更多命令</td>
-<td><code>system</code>、<code>shell_exec</code> 都可用</td>
-</tr>
-<tr>
-<td>5</td>
-<td>再传个蚁剑之类的工具</td>
-<td>相当于拿到了这台机器的操作权</td>
-</tr>
-</tbody></table>
-<p>而且整个过程<strong>不需要任何账号</strong>。只要网站有个上传的地方，而它又没检查好，就可能被这么走一遍。</p>
-<p><img src="/images/pika-6-index.png" alt="Pikachu 平台首页"></p>
-<hr>
-<h2 id="八、如果让我来防"><a href="#八、如果让我来防" class="headerlink" title="八、如果让我来防"></a>八、如果让我来防</h2><p>做完实验，防守思路其实就一句：<strong>上传的东西一律当成危险品</strong>，主要做好四件事：</p>
+<h2 id="七、如果让我来防"><a href="#七、如果让我来防" class="headerlink" title="七、如果让我来防"></a>七、如果让我来防</h2><p>做完实验，防守思路其实就一句：<strong>上传的东西一律当成危险品</strong>，主要做好四件事：</p>
 <ol>
 <li><strong>白名单校验</strong>：后端只允许 jpg、png 这类图片后缀，前端检查和请求头里的类型都不能信。</li>
 <li><strong>图片重做</strong>：上传后重新压缩生成一遍，夹带在文件末尾的代码就被清掉了。</li>
@@ -527,7 +484,7 @@
 </ol>
 <p>做到这四样，这次用的三种绕过办法就全都失效了。</p>
 <hr>
-<h2 id="九、写在最后"><a href="#九、写在最后" class="headerlink" title="九、写在最后"></a>九、写在最后</h2><p>三条体会：</p>
+<h2 id="八、写在最后"><a href="#八、写在最后" class="headerlink" title="八、写在最后"></a>八、写在最后</h2><p>三条体会：</p>
 <p><strong>第一，前端检查真的不算检查。</strong> 第一关我只是把浏览器的 JavaScript 关掉，防线就没了。安全只能在服务器那边做。</p>
 <p><strong>第二，只看“名字”和“类型”不够，要看“内容”。</strong> 第二关服务器信了浏览器的说法，第三关虽然读了文件，却只读了开头。图片马恰好卡在这个缝里——它确实是一张图片，只是末尾多了几行字。</p>
 <p><strong>第三，一个漏洞可能不够，但两个凑一起就足够了。</strong> 单独的图片马打不开，配上文件包含立刻就能执行命令。所以真实环境里，上传、包含这些功能得放在一起看。</p>
